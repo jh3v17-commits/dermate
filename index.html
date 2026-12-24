@@ -3507,7 +3507,7 @@ $('sheetShare').onclick=async()=>{const p=PM[cur];const u=location.origin+locati
 
 // ---------- store mode ----------
 let sm=null;
-function storeMode(sid){const ids=Object.keys(st.list).filter(id=>st.list[id].s===sid);sm={sid,all:ids,queue:ids.filter(id=>!st.list[id].f),skipped:[],hist:[]};$('storeName').textContent=SM[sid].en;open('store');deck();}
+function storeMode(sid){const ids=Object.keys(st.list);/* 리스트 전체 */sm={sid,all:ids,queue:ids.filter(id=>!st.list[id].f),skipped:[],hist:[]};$('storeName').textContent=SM[sid].en;open('store');deck();}
 function deck(){
   const fc=sm.all.filter(id=>st.list[id].f).length,left=sm.all.length-fc;
   const N=sm.all.length,ql=sm.queue.length,dn=N-ql;$('progT').textContent=`${Math.min(N,dn+(ql?1:0))} / ${N}`;$('progS').textContent=`${fc} ${t('doneSub')}`;
